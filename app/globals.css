@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #ffffff;
+  color: #0a1628;
+  overflow-x: hidden;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+/* Hide scrollbar for horizontal scroll containers */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes lineExpand {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .animate-line-expand {
+    animation: lineExpand 1.4s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
+    transform-origin: center;
+  }
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out both;
+  }
+  .animate-fade-up-1 {
+    animation: fadeUp 0.8s ease-out 0.1s both;
+  }
+  .animate-fade-up-2 {
+    animation: fadeUp 0.8s ease-out 0.25s both;
+  }
+  .animate-fade-up-3 {
+    animation: fadeUp 0.8s ease-out 0.4s both;
+  }
+  .animate-fade-up-4 {
+    animation: fadeUp 0.8s ease-out 0.55s both;
+  }
+}

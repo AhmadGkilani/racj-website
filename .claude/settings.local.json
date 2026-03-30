@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@14 racj-website --typescript=false --eslint --tailwind --app --src-dir=false --import-alias=\"@/*\" --no-git)",
+      "Bash(npx create-next-app@14 racj-website-tmp --js --eslint --tailwind --app --no-src-dir --import-alias=\"@/*\" --no-git)",
+      "Bash(rsync -av --exclude='.git' --exclude='.claude' racj-website-tmp/ racj-website/)",
+      "Bash(npm run:*)",
+      "Bash(sed -i '' 's/text-\\\\[80px\\\\] leading-none text-racj-red font-bold mb-6 select-none/text-[52px] md:text-[80px] leading-none text-racj-red font-bold mb-6 select-none/g' /Users/ahmadalkilani/Desktop/Personal/racj-website/app/motorsport/page.js)",
+      "Bash(sed -i '' 's/text-\\\\[72px\\\\] leading-none text-racj-red font-bold mb-5 select-none/text-[52px] md:text-[72px] leading-none text-racj-red font-bold mb-5 select-none/g' /Users/ahmadalkilani/Desktop/Personal/racj-website/app/training-center/page.js)",
+      "Bash(sed -i '' 's/className=\"\"relative border border-gray-200 bg-\\\\[#F5F5F5\\\\] p-10 overflow-hidden\"\"/className=\"\"relative border border-gray-200 bg-[#F5F5F5] p-6 md:p-10 overflow-hidden\"\"/g' /Users/ahmadalkilani/Desktop/Personal/racj-website/app/motorsport/page.js)",
+      "Bash(sed -i '' 's/className=\"\"relative border border-gray-200 bg-\\\\[#F5F5F5\\\\] p-10 overflow-hidden\"\"/className=\"\"relative border border-gray-200 bg-[#F5F5F5] p-6 md:p-10 overflow-hidden\"\"/g' /Users/ahmadalkilani/Desktop/Personal/racj-website/app/training-center/page.js)",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git rm:*)",
+      "Bash(git commit:*)"
+    ]
+  }
+}
