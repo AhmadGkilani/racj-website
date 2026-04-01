@@ -70,8 +70,43 @@ Both desktop and mobile menus are driven by the same array — no duplication ne
 ## Language (EN/AR)
 - `LanguageProvider` wraps the entire app in `layout.js`
 - Switching to AR sets `dir="rtl"` and `lang="ar"` on `<html>`, flipping the layout globally
-- Nav links display in Arabic when AR is active
 - Preference is persisted in `localStorage` under key `racj-lang`
+
+### Translation Pattern (all pages must follow this)
+Every page that has user-visible text **must** be a `'use client'` component and use this pattern:
+
+```js
+'use client';
+import { useLanguage } from '@/components/LanguageProvider';
+
+const T = {
+  en: { heading: 'English text', ... },
+  ar: { heading: 'النص العربي', ... },
+};
+
+export default function MyPage() {
+  const { lang } = useLanguage();
+  const t = T[lang] ?? T.en;
+  return <h1>{t.heading}</h1>;
+}
+```
+
+- All translatable strings live in a `T` object at the top of the file — **no hardcoded text in JSX**
+- Arabic strings should be genuine translations, not placeholders
+- Data arrays (stats, cards, news items) are duplicated in both `T.en` and `T.ar`
+- Nav links already use this pattern via `NAV_LINKS` in `Navbar.js`
+
+### Translation status
+| Route | Translated |
+|-------|-----------|
+| `/` | ✅ |
+| `/about` | ❌ |
+| `/the-club` | ❌ |
+| `/membership` | ❌ |
+| `/motorsport` | ❌ |
+| `/training-center` | ❌ |
+| `/news` | ❌ |
+| `/contact` | ❌ |
 
 ## Mobile Responsiveness Rules
 - All hero headings: `text-4xl sm:text-5xl md:text-7xl`
@@ -95,5 +130,5 @@ Both desktop and mobile menus are driven by the same array — no duplication ne
 - Never commit `.env` files or secrets
 
 ### Remote
-- GitHub repo: to be set after first push
+- GitHub repo: https://github.com/AhmadGkilani/racj-website
 - Branch: `main`
